@@ -2,9 +2,6 @@
 # This docker file is for "act" (nektos/act). It preinstalls the
 # mulle-clang compiler and mulle-sde
 #
-#FROM debian:bullseye-slim
-# docker build --rm=false -t debian:mulle-ci-latest .
-
 FROM ubuntu:latest
 # docker build --rm=false -t ubuntu:mulle-ci-latest .
 
@@ -19,13 +16,14 @@ RUN DEBIAN_FRONTEND=noninteractive \
    apt-get update \
    && apt-get -y install curl build-essential cmake uuid-runtime git lsb-release libpthread-stubs0-dev libssl-dev
 
-RUN curl -L -O "https://github.com/mulle-cc/mulle-clang-project/releases/download/14.0.6.2/mulle-clang-14.0.6.2-bullseye-amd64.deb" \
-   && dpkg --install "mulle-clang-14.0.6.2-bullseye-amd64.deb"
+RUN curl -L -O "https://github.com/mulle-cc/mulle-clang-project/releases/download/21.1.8.1/mulle-clang-21.1.8.1-trixie-amd64.deb" \
+   && dpkg --install "mulle-clang-21.1.8.1-trixie-amd64.deb"
 
 RUN curl -L -O "https://raw.githubusercontent.com/mulle-sde/mulle-sde/latest-prerelease/bin/installer-all" \
    && chmod 755 installer-all  \
    && OTHER_PROJECTS="mulle-sde/mulle-test; \
 mulle-c/mulle-c-developer; \
+mulle-core/mulle-core-developer; \
 mulle-objc/mulle-objc-developer; \
 MulleFoundation/mulle-foundation-developer; \
 MulleFoundation/foundation-developer;" \

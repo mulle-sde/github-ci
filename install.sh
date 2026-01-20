@@ -3,7 +3,8 @@
 [ "${TRACE}" = 'YES' ] && set -x && : "$0" "$@"
 
 OTHER_PROJECTS="${OTHER_PROJECTS}
-mulle-sde/mulle-test;"
+mulle-sde/mulle-test;
+mulle-sde/mulle-todo;"
 SDE_PROJECTS="${SDE_PROJECTS}
 mulle-sde-developer;"
 
